@@ -43,4 +43,14 @@ public class LoginPage {
 
         return driver.findElement(errorMessage).getText();
     }
+
+    public boolean isLoginButtonDisplayed(){
+        try{
+            new WebDriverWait(driver,Duration.ofSeconds(5))
+                    .until(ExpectedConditions.visibilityOfElementLocated(loginButton));
+            return driver.findElement(loginButton).isDisplayed();
+        } catch (Exception e){
+            return false;
+        }
+    }
 }
